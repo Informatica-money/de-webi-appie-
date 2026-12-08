@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:is(.dark *));
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE ONLY design-tokens file. This single file owns the whole app's visual
+   identity — colors, radius, fonts, shadows, light + dark. To re-theme the app
+   (e.g. "make it a Supabase theme"), edit the token VALUES in :root and .dark
+   below. Nothing else. No second config file, no component edits, no library
+   theme layer. Values are oklch(); the @theme inline block maps them to Tailwind
+   utilities (bg-primary, text-foreground, border-border, …) in this same file.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens — the ONLY place the app's visual identity is defined.
+   Re-theme the whole app by editing the values in :root (+ .dark). No other file. ── */
+:root {
+  --background: oklch(0.969 0.012 82);
+  --foreground: oklch(0.236 0.026 258);
+  --card: oklch(0.991 0.006 82);
+  --card-foreground: oklch(0.236 0.026 258);
+  --popover: oklch(0.991 0.006 82);
+  --popover-foreground: oklch(0.236 0.026 258);
+  --primary: oklch(0.584 0.177 35);
+  --primary-foreground: oklch(0.985 0.006 82);
+  --secondary: oklch(0.911 0.021 83);
+  --secondary-foreground: oklch(0.282 0.025 258);
+  --muted: oklch(0.934 0.012 82);
+  --muted-foreground: oklch(0.485 0.025 258);
+  --accent: oklch(0.839 0.135 98);
+  --accent-foreground: oklch(0.258 0.027 258);
+  --destructive: oklch(0.58 0.2 27);
+  --destructive-foreground: oklch(0.985 0.006 82);
+  --border: oklch(0.858 0.018 79);
+  --input: oklch(0.858 0.018 79);
+  --ring: oklch(0.584 0.177 35);
+  --chart-1: oklch(0.584 0.177 35);
+  --chart-2: oklch(0.839 0.135 98);
+  --chart-3: oklch(0.42 0.07 148);
+  --chart-4: oklch(0.61 0.09 245);
+  --chart-5: oklch(0.7 0.08 65);
+  --sidebar: oklch(0.95 0.01 82);
+  --sidebar-foreground: oklch(0.236 0.026 258);
+  --sidebar-primary: oklch(0.584 0.177 35);
+  --sidebar-primary-foreground: oklch(0.985 0.006 82);
+  --sidebar-accent: oklch(0.911 0.021 83);
+  --sidebar-accent-foreground: oklch(0.282 0.025 258);
+  --sidebar-border: oklch(0.858 0.018 79);
+  --sidebar-ring: oklch(0.584 0.177 35);
+
+  --radius: 0.75rem;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --shadow-sm: 0 2px 8px oklch(0.236 0.026 258 / 0.08);
+  --shadow-md: 0 8px 24px oklch(0.236 0.026 258 / 0.12);
+  --shadow-lg: 0 18px 48px oklch(0.236 0.026 258 / 0.18);
+}
+
+.dark {
+  --background: oklch(0.191 0.025 258);
+  --foreground: oklch(0.96 0.012 82);
+  --card: oklch(0.239 0.027 258);
+  --card-foreground: oklch(0.96 0.012 82);
+  --popover: oklch(0.239 0.027 258);
+  --popover-foreground: oklch(0.96 0.012 82);
+  --primary: oklch(0.71 0.161 39);
+  --primary-foreground: oklch(0.191 0.025 258);
+  --secondary: oklch(0.284 0.029 258);
+  --secondary-foreground: oklch(0.88 0.014 82);
+  --muted: oklch(0.255 0.026 258);
+  --muted-foreground: oklch(0.73 0.02 82);
+  --accent: oklch(0.85 0.14 98);
+  --accent-foreground: oklch(0.22 0.03 258);
+  --destructive: oklch(0.65 0.19 27);
+  --destructive-foreground: oklch(0.98 0.01 82);
+  --border: oklch(0.35 0.025 258);
+  --input: oklch(0.35 0.025 258);
+  --ring: oklch(0.71 0.161 39);
+  --chart-1: oklch(0.71 0.161 39);
+  --chart-2: oklch(0.85 0.14 98);
+  --chart-3: oklch(0.68 0.1 149);
+  --chart-4: oklch(0.74 0.08 230);
+  --chart-5: oklch(0.78 0.1 67);
+  --sidebar: oklch(0.239 0.027 258);
+  --sidebar-foreground: oklch(0.96 0.012 82);
+  --sidebar-primary: oklch(0.71 0.161 39);
+  --sidebar-primary-foreground: oklch(0.191 0.025 258);
+  --sidebar-accent: oklch(0.284 0.029 258);
+  --sidebar-accent-foreground: oklch(0.88 0.014 82);
+  --sidebar-border: oklch(0.35 0.025 258);
+  --sidebar-ring: oklch(0.71 0.161 39);
+}
+
+/* ── Token → utility mapping (Tailwind v4). Same file as the values above. ── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  /* Full viewport chain so AppShell / Sidebar h-full + flex-1 work */
+  html { height: 100%; }
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in { animation: fade-in 0.3s ease-in-out; }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-scene::after {
+    position: absolute;
+    z-index: -5;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+    transition: background 450ms ease;
+  }
+  .hero-scene[data-biome='desert']::after { background: linear-gradient(115deg, oklch(0.55 0.16 35 / 0.2), transparent 68%); }
+  .hero-scene[data-biome='alpine']::after { background: linear-gradient(115deg, oklch(0.48 0.08 225 / 0.32), transparent 72%); }
+  .hero-scene[data-biome='coast']::after { background: linear-gradient(115deg, oklch(0.55 0.11 205 / 0.3), transparent 70%); }
+  .hero-scene[data-biome='redwood']::after { background: linear-gradient(115deg, oklch(0.4 0.1 150 / 0.32), transparent 70%); }
+
+  .road-doodle {
+    background-image: radial-gradient(ellipse at 50% 105%, oklch(0.584 0.177 35 / 0.2), transparent 42%), linear-gradient(90deg, transparent 49%, oklch(0.236 0.026 258 / 0.08) 50%, transparent 51%);
+  }
+
+  .biome-art { overflow: hidden; background-size: cover; }
+  .biome-art-0 { background: linear-gradient(155deg, oklch(0.78 0.12 62), oklch(0.6 0.15 38) 55%, oklch(0.39 0.09 35)); }
+  .biome-art-1 { background: linear-gradient(155deg, oklch(0.76 0.08 220), oklch(0.52 0.1 220) 55%, oklch(0.31 0.07 245)); }
+  .biome-art-2 { background: linear-gradient(155deg, oklch(0.82 0.08 198), oklch(0.64 0.12 212) 55%, oklch(0.39 0.09 225)); }
+  .biome-art-3 { background: linear-gradient(155deg, oklch(0.72 0.09 128), oklch(0.46 0.11 145) 55%, oklch(0.27 0.07 155)); }
+  .biome-sun {
+    position: absolute;
+    top: 18%;
+    right: 16%;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: oklch(0.93 0.12 91 / 0.9);
+    box-shadow: 0 0 3rem oklch(0.93 0.12 91 / 0.45);
+  }
+  .biome-ridge { position: absolute; right: -8%; bottom: 12%; left: -8%; height: 55%; clip-path: polygon(0 77%, 18% 35%, 32% 62%, 51% 12%, 70% 56%, 85% 29%, 100% 68%, 100% 100%, 0 100%); }
+  .biome-ridge-back { bottom: 15%; opacity: 0.58; }
+  .biome-ridge-front { bottom: -1%; height: 43%; opacity: 0.94; clip-path: polygon(0 50%, 16% 21%, 35% 54%, 55% 15%, 75% 47%, 100% 25%, 100% 100%, 0 100%); }
+  .biome-art-0 .biome-ridge-back { background: oklch(0.53 0.11 48); }
+  .biome-art-0 .biome-ridge-front { background: oklch(0.39 0.11 37); }
+  .biome-art-1 .biome-ridge-back { background: oklch(0.73 0.04 225); }
+  .biome-art-1 .biome-ridge-front { background: oklch(0.37 0.08 245); }
+  .biome-art-2 .biome-ridge-back { background: oklch(0.72 0.07 202); }
+  .biome-art-2 .biome-ridge-front { background: oklch(0.4 0.1 225); }
+  .biome-art-3 .biome-ridge-back { background: oklch(0.55 0.08 137); }
+  .biome-art-3 .biome-ridge-front { background: oklch(0.3 0.08 153); }
+  .biome-road {
+    position: absolute;
+    right: 37%;
+    bottom: -20%;
+    width: 26%;
+    height: 64%;
+    transform: perspective(9rem) rotateX(27deg) rotate(-5deg);
+    background: oklch(0.24 0.015 258);
+    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  }
+  .biome-road::after {
+    position: absolute;
+    top: 5%;
+    bottom: 0;
+    left: calc(50% - 2px);
+    width: 4px;
+    content: '';
+    background: repeating-linear-gradient(to bottom, oklch(0.9 0.06 86 / 0.75) 0 10px, transparent 10px 22px);
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
